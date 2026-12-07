@@ -276,13 +276,13 @@ select{border-radius:7px;border:1px solid rgba(107,53,168,0.2);padding:7px 10px;
   </div>
 </div>
 
-<div id="app" style="display:none;">
+<dialog id="knPasswordPanel" style="border:1px solid #ded5e9;border-radius:12px;padding:22px;max-width:360px;width:calc(100% - 32px);margin:auto;"><h2 style="font-size:18px;margin-bottom:10px;">Set your password</h2><div class="field"><label for="knPasswordInput">New password (at least 12 characters)</label><input id="knPasswordInput" type="password" autocomplete="new-password" minlength="12"></div><p id="knPasswordResult" role="status" style="font-size:12px;margin:8px 0;"></p><div style="display:flex;gap:8px;"><button class="btn btn-purple" onclick="knSetPassword()">Save password</button><button class="btn btn-outline" onclick="document.getElementById('knPasswordInput').value='';document.getElementById('knPasswordPanel').close()">Cancel</button></div></dialog><div id="app" style="display:none;">
   <header>
     <div><span class="brand">Kinder Naturals</span><span class="brand-sub">Business Tool</span></div>
     <div class="header-right">
       <span class="sync-status sync-ing" id="syncStatus">⟳ Connecting...</span>
       <span class="user-badge" id="userBadge"></span>
-      <button class="btn btn-light btn-sm" onclick="doLogout()">Sign out</button>
+      <button id="knPasswordBtn" class="btn btn-light btn-sm" style="display:none;" onclick="document.getElementById('knPasswordPanel').showModal()">Set / change password</button><button class="btn btn-light btn-sm" onclick="doLogout()">Sign out</button>
     </div>
   </header>
   <nav class="nav">
@@ -792,7 +792,7 @@ async function applySession(session){
   if(memberError||!member)throw Error('This account has not been approved for the KN dashboard.');
   currentUser=member.role;activeAuthId=userData.user.id;
   if(currentUser!=='collab_coordinator')await loadAll();
-  else {document.querySelectorAll('.nav-item').forEach(el=>{if(el.id!=='nav-collaborators')el.style.display='none';});document.getElementById('syncStatus').textContent='Collaborator access';}
+  else {document.querySelectorAll('.nav-item').forEach(el=>{if(el.id!=='nav-collaborators')el.style.display='none';});document.getElementById('syncStatus').textContent='Collaborator access';document.getElementById('knPasswordBtn').style.display='inline-flex';}
   document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';
   document.getElementById('pwInput').value='';
   document.getElementById('userBadge').textContent=currentUser==='owner'?'👑 Owner':currentUser==='collab_coordinator'?'Kamrun · Programme Coordinator':'🛠 VA';
@@ -807,6 +807,7 @@ async function doLogin(){
  catch(e){loginError('Sign-in failed. Check your email and password, then try again.');}
  finally{document.getElementById('loginBtn').disabled=false;}
 }
+async function knSetPassword(){const el=document.getElementById('knPasswordInput'),out=document.getElementById('knPasswordResult');if(!currentUser)return;const password=el.value;if(password.length<12){out.textContent='Please use at least 12 characters.';return;}out.textContent='Saving…';try{const {error}=await sbClient.auth.updateUser({password});if(error)throw error;el.value='';out.textContent='Password updated. You can use it on your next sign-in.';}catch(e){out.textContent='Could not update password. Try again after signing in.';}}
 async function doLogout(){await sbClient.auth.signOut({scope:'local'});location.reload();}
 async function initializeAuth(){
  sbClient.auth.onAuthStateChange((event,session)=>{
@@ -2618,10 +2619,11 @@ function knStage(r){
  if(r.status==='New'&&r.meeting_status==='Not invited'&&r.founder_decision!=='More information')return 'New';
  return 'In review';
 }
+function knHasSent(r,template){return String(r.communication_log||'').includes('\nTemplate: '+template+'\n');}
 function knNext(r){
  const stage=knStage(r),today=knToday(),firstDue=knAddDays(r.received_date,14),reviewDue=knAddDays(r.received_date,1,true);
  const act=(text,who,tab,template=null,due='')=>({text,who,tab,template,due});
- if(stage==='Declined')return act('Send a polite decline if not already sent','coordinator','review',11);
+ if(stage==='Declined')return knHasSent(r,'Application declined')?null:act('Send a polite decline','coordinator','review',11);
  if(stage==='Closed')return null;
  if(stage==='Continuing'){if(r.telegram_status==='Not invited')return act('Invite to ongoing ambassador group','coordinator','trial',10);return r.followup_date?act('Follow up with ongoing collaborator','coordinator','trial',9,r.followup_date):null;}
  if(stage==='New')return act('Review application and decide whether to invite to a call','coordinator','application',3);
@@ -2636,7 +2638,8 @@ function knNext(r){
   if(!r.agreed_products||!r.shipping_address||!r.shipping_phone)return act('Confirm products and delivery details','coordinator','onboarding',5);
   return act('Dispatch agreed products and record tracking','owner','delivery');
  }
- if(!r.received_date)return act('Confirm dispatch and delivery receipt','coordinator','delivery',7,r.followup_date||'');
+ if(!knHasSent(r,'Dispatch confirmation')&&r.dispatch_date)return act('Send dispatch confirmation','coordinator','delivery',7);
+ if(!r.received_date)return act('Confirm delivery receipt','coordinator','delivery',null,r.followup_date||'');
  if(stage==='Trial review')return act('Review trial and decide whether to continue','owner','trial',null,reviewDue);
  if(r.affiliate_status!=='Set up'||!r.coupon_code||!r.affiliate_guide_sent)return act('Set up affiliate account and code, then send guide','coordinator','onboarding',8,r.followup_date||'');
  if(r.trial_telegram_status==='Not invited')return act('Invite to optional trial collaborator hub','coordinator','onboarding',6);
@@ -2664,7 +2667,7 @@ async function loadCollaborators(reset=true){
 function renderCollaborators(){
  const list=document.getElementById('collabList');if(!list)return;
  const newCount=collaborators.filter(r=>knStage(r)==='New').length,decision=collaborators.filter(r=>knStage(r)==='Awaiting decision').length,trial=collaborators.filter(r=>['Active trial','Trial review'].includes(knStage(r))).length;
- const actions=collaborators.map(r=>({r,a:knNext(r)})).filter(x=>x.a&&knStage(x.r)!=='Declined');
+ const actions=collaborators.map(r=>({r,a:knNext(r)})).filter(x=>x.a);
  document.getElementById('knCountApps').textContent=collaborators.length||'';document.getElementById('knCountActions').textContent=actions.length||'';
  document.getElementById('knCrmMetrics').innerHTML=[['','All applications',collaborators.length],['New','New applications',newCount],['Awaiting decision','Awaiting decision',decision],['Active trial','Active trials / review',trial]].map(([f,l,v])=>'<button class="kncrm-metric" onclick="knFilter(\''+f+'\')"><b>'+v+'</b><span>'+l+'</span></button>').join('');
  const query=vv('collabSearch').trim().toLowerCase(),stage=vv('collabStatus');
@@ -2689,7 +2692,7 @@ function knField(r,f){const [k,label,type,opts,owner]=f;const val=r[k]??'',id='k
  else control='<input id="'+id+'" data-kn-field="'+k+'" type="'+type+'" value="'+esc(val)+'"'+disabled+'>';
  return '<div class="field '+(['textarea','readonly'].includes(type)?'kncrm-wide':'')+'"><label for="'+id+'">'+label+'</label>'+control+'</div>';
 }
-function knOpenRecord(id,tab='review'){if(!knMayLeave())return;knRecordId=id;knRecordTab=tab;knPage('record',true);knRenderRecord();document.getElementById('knPage-record').scrollIntoView({block:'start'});}
+function knOpenRecord(id,tab='application'){if(!knMayLeave())return;knRecordId=id;knRecordTab=tab;knPage('record',true);knRenderRecord();document.getElementById('knPage-record').scrollIntoView({block:'start'});}
 function knRecordSection(tab){knRecordTab=tab;document.querySelectorAll('[data-kn-record-tab]').forEach(b=>b.classList.toggle('active',b.dataset.knRecordTab===tab));document.querySelectorAll('[data-kn-record-section]').forEach(el=>el.hidden=el.dataset.knRecordSection!==tab);}
 function knRenderRecord(){
  const r=knRow(knRecordId),el=document.getElementById('knRecord');if(!r){el.innerHTML='<div class="empty-state">Application not found.</div>';return;}
@@ -2719,7 +2722,7 @@ function knRefreshComOptions(){const el=document.getElementById('knComApplicant'
 function knChooseCom(id){knComId=id||null;const r=knRow(knComId);document.getElementById('knTplName').value=r?(r.full_name||'').trim().split(/\s+/)[0]:'';document.getElementById('knTplRecipient').value=r?r.email||'':'';knLoadTemplate();knRenderComHistory();}
 function knSelectApplicant(id,template){if(!knMayLeave())return;knComId=id;knPage('communications',true);knChooseCom(id);if(template!==undefined){document.getElementById('knTplType').value=String(template);knLoadTemplate();}document.getElementById('knComApplicant').scrollIntoView({block:'start'});}
 function knRenderComHistory(){const r=knRow(knComId);document.getElementById('knComContext').textContent=r?'Linked to '+r.full_name+' • '+knStage(r):'Independent prospect message; no application history will be saved.';document.getElementById('knComHistory').textContent=r?.communication_log||'No communications logged yet.';}
-async function knLogCommunication(){const r=knRow(knComId);if(!r){toast('Choose an application first');return;}const body=vv('knTplBody').trim();if(!body){toast('Enter the message or notes before logging');return;}if(!confirm('Confirm this message was actually sent or this contact took place.'))return;const who=currentUser==='owner'?'Linda':'Kamrun';const entry=new Date().toLocaleString('en-GB')+' | '+who+' | '+vv('knComChannel')+'\n'+(vv('knTplSubject')?'Subject: '+vv('knTplSubject')+'\n':'')+body;try{const {data,error}=await sbClient.from('kn_collaborator_applications').update({communication_log:[r.communication_log,entry].filter(Boolean).join('\n\n')}).eq('id',r.id).eq('communication_log',r.communication_log||'').select('*').single();if(error||!data)throw error||Error('Record changed; refresh');collaborators[collaborators.findIndex(a=>a.id===r.id)]={...r,...data};knRenderComHistory();toast('Communication logged');}catch(e){toast('Could not log. Refresh and try again.');console.error(e);}}
+async function knLogCommunication(){const r=knRow(knComId);if(!r){toast('Choose an application first');return;}const body=vv('knTplBody').trim();if(!body){toast('Enter the message or notes before logging');return;}if(!confirm('Confirm this message was actually sent or this contact took place.'))return;const who=currentUser==='owner'?'Linda':'Kamrun';const template=knTemplates[Number(vv('knTplType'))||0]?.[0]||'Custom message';const entry=new Date().toLocaleString('en-GB')+' | '+who+' | '+vv('knComChannel')+'\nTemplate: '+template+'\n'+(vv('knTplSubject')?'Subject: '+vv('knTplSubject')+'\n':'')+body;const update={communication_log:[r.communication_log,entry].filter(Boolean).join('\n\n')};if(template==='Introductory call'&&r.meeting_status==='Not invited'){update.meeting_status='Invited';if(['New','Reviewing'].includes(r.status))update.status='Contacted';}try{const {data,error}=await sbClient.from('kn_collaborator_applications').update(update).eq('id',r.id).eq('communication_log',r.communication_log||'').select('*').single();if(error||!data)throw error||Error('Record changed; refresh');collaborators[collaborators.findIndex(a=>a.id===r.id)]={...r,...data};knRenderComHistory();renderCollaborators();toast('Communication logged');}catch(e){toast('Could not log. Refresh and try again.');console.error(e);}}
 
 // DASHBOARD NOTES
 function notesToday(){
