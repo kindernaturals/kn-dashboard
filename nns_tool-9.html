@@ -281,75 +281,77 @@ select{border-radius:7px;border:1px solid rgba(107,53,168,0.2);padding:7px 10px;
 
 
 /* Marketing intelligence: scoped to this workspace only */
-#pane-marketing{--mi-ink:#25143c;--mi-muted:#665974;--mi-line:#e4dced;--mi-soft:#f7f3fb;color:var(--mi-ink)}
-#pane-marketing .mi-hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:29px 32px;border-radius:14px;background:linear-gradient(118deg,#2d1748,#513078 75%,#64418b);color:white;margin-bottom:20px;box-shadow:0 8px 24px #301b4b16}
-#pane-marketing .mi-hero:after{content:"";position:absolute;right:-65px;top:-135px;width:290px;height:290px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08;pointer-events:none}
-#pane-marketing .mi-hero>div{position:relative;z-index:1}
-#pane-marketing .mi-kicker{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#a8e0d7;margin-bottom:7px}
-#pane-marketing .mi-hero h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 10px}
-#pane-marketing .mi-hero p{font-size:14px;color:#e8ddf3;max-width:510px;line-height:1.55}
-#pane-marketing .mi-hero-aside{border-left:1px solid #ffffff36;padding-left:19px;min-width:160px}
-#pane-marketing .mi-hero-aside small{font-size:11px;color:#d8c8ea;display:block}
-#pane-marketing .mi-hero-aside strong{display:block;font-size:16px;font-weight:500;color:white}
-#pane-marketing .mi-subnav{display:flex;gap:6px;background:#fff;border:1px solid var(--mi-line);border-radius:10px;padding:5px;margin-bottom:18px;overflow-x:auto}
-#pane-marketing .mi-subnav a{flex:1;text-align:center;white-space:nowrap;text-decoration:none;color:#523673;font-size:13px;font-weight:600;padding:9px 12px;border-radius:6px}
-#pane-marketing .mi-subnav a:hover,#pane-marketing .mi-subnav a:focus-visible{background:#eee6f8;color:#392052}
-#pane-marketing .mi-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
-#pane-marketing .mi-heading h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
-#pane-marketing .mi-heading p,#pane-marketing .mi-muted{color:var(--mi-muted);font-size:13px;line-height:1.5}
-#pane-marketing .mi-section{margin-bottom:24px;scroll-margin-top:95px}
-#pane-marketing .mi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-#pane-marketing .mi-kpi{background:#fff;border:1px solid var(--mi-line);border-radius:10px;padding:15px;min-width:0}
-#pane-marketing .mi-kpi strong{display:block;font-family:'DM Mono',monospace;font-weight:500;font-size:25px;line-height:1.4;color:#4d3370}
-#pane-marketing .mi-kpi span{font-size:12px;font-weight:600;display:block;color:#35264b}
-#pane-marketing .mi-kpi small{display:block;font-size:11px;color:var(--mi-muted);margin-top:4px}
-#pane-marketing .mi-note{font-size:12px;color:var(--mi-muted);margin-top:9px}
-#pane-marketing .mi-workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0;background:white;border:1px solid var(--mi-line);border-radius:13px;overflow:hidden;box-shadow:0 4px 18px #301b4b08}
-#pane-marketing .mi-form,#pane-marketing .mi-output{padding:23px;min-width:0}
-#pane-marketing .mi-output{background:var(--mi-soft);border-left:1px solid var(--mi-line);display:flex;flex-direction:column;gap:13px}
-#pane-marketing .mi-form h3,#pane-marketing .mi-output h3{font-size:16px;font-weight:600;line-height:1.3}
-#pane-marketing .mi-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin-top:18px}
-#pane-marketing .mi-wide{grid-column:1/-1}
-#pane-marketing .field label{font-size:12px;text-transform:none;letter-spacing:0;color:#49385d;font-weight:600}
-#pane-marketing .field input,#pane-marketing .field select,#pane-marketing .field textarea{font-size:14px;background:white;border:1px solid #cfc2df;border-radius:7px;min-height:42px;padding:9px 11px;min-width:0}
-#pane-marketing .field input:focus,#pane-marketing .field select:focus,#pane-marketing .field textarea:focus{outline:2px solid #a17ec7;outline-offset:1px}
-#pane-marketing .mi-field-hint{font-size:11px;color:var(--mi-muted);line-height:1.4}
-#pane-marketing .mi-output textarea{font-family:'DM Mono',monospace;font-size:12px;line-height:1.6;min-height:115px;resize:vertical;overflow-wrap:anywhere}
-#pane-marketing .mi-copy{min-height:44px;justify-content:center;width:100%;font-size:14px}
-#pane-marketing .mi-copy:disabled{opacity:.48;cursor:not-allowed}
-#pane-marketing #knUtmStatus{font-size:12px;min-height:20px;color:#554268;overflow-wrap:anywhere}
-#pane-marketing .mi-rules{border-top:1px solid var(--mi-line);padding-top:12px;margin-top:auto;color:var(--mi-muted);font-size:12px;line-height:1.65}
-#pane-marketing .mi-rules strong{display:block;color:var(--mi-ink);font-weight:600}
-#pane-marketing .mi-rules ul{padding-left:17px;margin-top:5px}
-#pane-marketing .mi-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#pane-marketing .mi-source{background:#fff;border:1px solid var(--mi-line);border-radius:10px;padding:15px;min-width:0}
-#pane-marketing .mi-source h3{font-size:14px;font-weight:600;margin-bottom:5px}
-#pane-marketing .mi-source p{font-size:12px;color:var(--mi-muted);line-height:1.5}
-#pane-marketing .mi-source small{display:block;margin-top:11px;color:#655375;font-size:11px;font-weight:500}
-#pane-marketing .mi-sources-footer{border-top:1px solid var(--mi-line);margin-top:13px;padding-top:11px}
-@media(max-width:760px){#pane-marketing .mi-hero{padding:22px;align-items:flex-start;flex-direction:column;gap:14px}#pane-marketing .mi-hero-aside{border-left:0;padding:0}#pane-marketing .mi-grid,#pane-marketing .mi-sources{grid-template-columns:repeat(2,minmax(0,1fr))}#pane-marketing .mi-workspace{grid-template-columns:1fr}#pane-marketing .mi-output{border-left:0;border-top:1px solid var(--mi-line)}}
-@media(max-width:420px){#pane-marketing .mi-fields,#pane-marketing .mi-sources{grid-template-columns:1fr}#pane-marketing .mi-form,#pane-marketing .mi-output{padding:17px}#pane-marketing .mi-kpi{padding:11px}#pane-marketing .mi-subnav a{padding:8px;font-size:12px}}
+:is(#pane-marketing,#pane-commercial){--mi-ink:#25143c;--mi-muted:#665974;--mi-line:#e4dced;--mi-soft:#f7f3fb;color:var(--mi-ink)}
+:is(#pane-marketing,#pane-commercial) .mi-hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:29px 32px;border-radius:14px;background:linear-gradient(118deg,#2d1748,#513078 75%,#64418b);color:white;margin-bottom:20px;box-shadow:0 8px 24px #301b4b16}
+:is(#pane-marketing,#pane-commercial) .mi-hero:after{content:"";position:absolute;right:-65px;top:-135px;width:290px;height:290px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08;pointer-events:none}
+:is(#pane-marketing,#pane-commercial) .mi-hero>div{position:relative;z-index:1}
+:is(#pane-marketing,#pane-commercial) .mi-kicker{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#a8e0d7;margin-bottom:7px}
+:is(#pane-marketing,#pane-commercial) .mi-hero h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 10px}
+:is(#pane-marketing,#pane-commercial) .mi-hero p{font-size:14px;color:#e8ddf3;max-width:510px;line-height:1.55}
+:is(#pane-marketing,#pane-commercial) .mi-hero-aside{border-left:1px solid #ffffff36;padding-left:19px;min-width:160px}
+:is(#pane-marketing,#pane-commercial) .mi-hero-aside small{font-size:11px;color:#d8c8ea;display:block}
+:is(#pane-marketing,#pane-commercial) .mi-hero-aside strong{display:block;font-size:16px;font-weight:500;color:white}
+:is(#pane-marketing,#pane-commercial) .mi-subnav{display:flex;gap:6px;background:#fff;border:1px solid var(--mi-line);border-radius:10px;padding:5px;margin-bottom:18px;overflow-x:auto}
+:is(#pane-marketing,#pane-commercial) .mi-subnav a{flex:1;text-align:center;white-space:nowrap;text-decoration:none;color:#523673;font-size:13px;font-weight:600;padding:9px 12px;border-radius:6px}
+:is(#pane-marketing,#pane-commercial) .mi-subnav a:hover,:is(#pane-marketing,#pane-commercial) .mi-subnav a:focus-visible{background:#eee6f8;color:#392052}
+:is(#pane-marketing,#pane-commercial) .mi-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+:is(#pane-marketing,#pane-commercial) .mi-heading h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
+:is(#pane-marketing,#pane-commercial) .mi-heading p,:is(#pane-marketing,#pane-commercial) .mi-muted{color:var(--mi-muted);font-size:13px;line-height:1.5}
+:is(#pane-marketing,#pane-commercial) .mi-section{margin-bottom:24px;scroll-margin-top:95px}
+:is(#pane-marketing,#pane-commercial) .mi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+:is(#pane-marketing,#pane-commercial) .mi-kpi{background:#fff;border:1px solid var(--mi-line);border-radius:10px;padding:15px;min-width:0}
+:is(#pane-marketing,#pane-commercial) .mi-kpi strong{display:block;font-family:'DM Mono',monospace;font-weight:500;font-size:25px;line-height:1.4;color:#4d3370}
+:is(#pane-marketing,#pane-commercial) .mi-kpi span{font-size:12px;font-weight:600;display:block;color:#35264b}
+:is(#pane-marketing,#pane-commercial) .mi-kpi small{display:block;font-size:11px;color:var(--mi-muted);margin-top:4px}
+:is(#pane-marketing,#pane-commercial) .mi-note{font-size:12px;color:var(--mi-muted);margin-top:9px}
+:is(#pane-marketing,#pane-commercial) .mi-workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0;background:white;border:1px solid var(--mi-line);border-radius:13px;overflow:hidden;box-shadow:0 4px 18px #301b4b08}
+:is(#pane-marketing,#pane-commercial) .mi-form,:is(#pane-marketing,#pane-commercial) .mi-output{padding:23px;min-width:0}
+:is(#pane-marketing,#pane-commercial) .mi-output{background:var(--mi-soft);border-left:1px solid var(--mi-line);display:flex;flex-direction:column;gap:13px}
+:is(#pane-marketing,#pane-commercial) .mi-form h3,:is(#pane-marketing,#pane-commercial) .mi-output h3{font-size:16px;font-weight:600;line-height:1.3}
+:is(#pane-marketing,#pane-commercial) .mi-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin-top:18px}
+:is(#pane-marketing,#pane-commercial) .mi-wide{grid-column:1/-1}
+:is(#pane-marketing,#pane-commercial) .field label{font-size:12px;text-transform:none;letter-spacing:0;color:#49385d;font-weight:600}
+:is(#pane-marketing,#pane-commercial) .field input,:is(#pane-marketing,#pane-commercial) .field select,:is(#pane-marketing,#pane-commercial) .field textarea{font-size:14px;background:white;border:1px solid #cfc2df;border-radius:7px;min-height:42px;padding:9px 11px;min-width:0}
+:is(#pane-marketing,#pane-commercial) .field input:focus,:is(#pane-marketing,#pane-commercial) .field select:focus,:is(#pane-marketing,#pane-commercial) .field textarea:focus{outline:2px solid #a17ec7;outline-offset:1px}
+:is(#pane-marketing,#pane-commercial) .mi-field-hint{font-size:11px;color:var(--mi-muted);line-height:1.4}
+:is(#pane-marketing,#pane-commercial) .mi-output textarea{font-family:'DM Mono',monospace;font-size:12px;line-height:1.6;min-height:115px;resize:vertical;overflow-wrap:anywhere}
+:is(#pane-marketing,#pane-commercial) .mi-copy{min-height:44px;justify-content:center;width:100%;font-size:14px}
+:is(#pane-marketing,#pane-commercial) .mi-copy:disabled{opacity:.48;cursor:not-allowed}
+:is(#pane-marketing,#pane-commercial) #knUtmStatus{font-size:12px;min-height:20px;color:#554268;overflow-wrap:anywhere}
+:is(#pane-marketing,#pane-commercial) .mi-rules{border-top:1px solid var(--mi-line);padding-top:12px;margin-top:auto;color:var(--mi-muted);font-size:12px;line-height:1.65}
+:is(#pane-marketing,#pane-commercial) .mi-rules strong{display:block;color:var(--mi-ink);font-weight:600}
+:is(#pane-marketing,#pane-commercial) .mi-rules ul{padding-left:17px;margin-top:5px}
+:is(#pane-marketing,#pane-commercial) .mi-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+:is(#pane-marketing,#pane-commercial) .mi-source{background:#fff;border:1px solid var(--mi-line);border-radius:10px;padding:15px;min-width:0}
+:is(#pane-marketing,#pane-commercial) .mi-source h3{font-size:14px;font-weight:600;margin-bottom:5px}
+:is(#pane-marketing,#pane-commercial) .mi-source p{font-size:12px;color:var(--mi-muted);line-height:1.5}
+:is(#pane-marketing,#pane-commercial) .mi-source small{display:block;margin-top:11px;color:#655375;font-size:11px;font-weight:500}
+:is(#pane-marketing,#pane-commercial) .mi-sources-footer{border-top:1px solid var(--mi-line);margin-top:13px;padding-top:11px}
+@media(max-width:760px){:is(#pane-marketing,#pane-commercial) .mi-hero{padding:22px;align-items:flex-start;flex-direction:column;gap:14px}:is(#pane-marketing,#pane-commercial) .mi-hero-aside{border-left:0;padding:0}:is(#pane-marketing,#pane-commercial) .mi-grid,:is(#pane-marketing,#pane-commercial) .mi-sources{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#pane-marketing,#pane-commercial) .mi-workspace{grid-template-columns:1fr}:is(#pane-marketing,#pane-commercial) .mi-output{border-left:0;border-top:1px solid var(--mi-line)}}
+@media(max-width:420px){:is(#pane-marketing,#pane-commercial) .mi-fields,:is(#pane-marketing,#pane-commercial) .mi-sources{grid-template-columns:1fr}:is(#pane-marketing,#pane-commercial) .mi-form,:is(#pane-marketing,#pane-commercial) .mi-output{padding:17px}:is(#pane-marketing,#pane-commercial) .mi-kpi{padding:11px}:is(#pane-marketing,#pane-commercial) .mi-subnav a{padding:8px;font-size:12px}}
 
 
-#pane-marketing .km-channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#pane-marketing .km-channels label{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--mi-line);border-radius:8px;font-size:13px;cursor:pointer}
-#pane-marketing .km-channels input{width:auto;min-height:0;accent-color:var(--purple)}
-#pane-marketing .km-setting,#pane-marketing .km-result{padding:12px;border:1px solid var(--mi-line);border-radius:8px;margin-bottom:8px;background:white;overflow-wrap:anywhere}
-#pane-marketing .km-setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-#pane-marketing .km-setting-grid .mi-wide{grid-column:1/-1}
-#pane-marketing .km-results{max-height:580px;overflow:auto}
-#pane-marketing .km-result textarea{width:100%;min-height:70px;font-size:11px;padding:7px;border:1px solid var(--mi-line);border-radius:6px}
-#pane-marketing .km-dest{font-size:12px;display:flex;justify-content:space-between;gap:8px;overflow-wrap:anywhere;margin-top:5px}
-@media(max-width:420px){#pane-marketing .km-channels{grid-template-columns:1fr}}
-#pane-marketing .km-search-results{border:1px solid #d8cce2;border-radius:8px;max-height:240px;overflow:auto;background:#fff;padding:8px;margin:4px 0} #pane-marketing .km-search-results[hidden]{display:none} #pane-marketing .km-search-results p{margin:4px 6px;font-size:12px} #pane-marketing .km-search-choice{display:block;width:100%;text-align:left;border:0;background:#fff;color:inherit;padding:10px 8px;border-radius:5px;cursor:pointer;font:inherit;font-size:13px} #pane-marketing .km-search-choice:hover,#pane-marketing .km-search-choice:focus-visible{background:#f2eaf8;outline:2px solid #674383;outline-offset:-2px}
+:is(#pane-marketing,#pane-commercial) .km-channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+:is(#pane-marketing,#pane-commercial) .km-channels label{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--mi-line);border-radius:8px;font-size:13px;cursor:pointer}
+:is(#pane-marketing,#pane-commercial) .km-channels input{width:auto;min-height:0;accent-color:var(--purple)}
+:is(#pane-marketing,#pane-commercial) .km-setting,:is(#pane-marketing,#pane-commercial) .km-result{padding:12px;border:1px solid var(--mi-line);border-radius:8px;margin-bottom:8px;background:white;overflow-wrap:anywhere}
+:is(#pane-marketing,#pane-commercial) .km-setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+:is(#pane-marketing,#pane-commercial) .km-setting-grid .mi-wide{grid-column:1/-1}
+:is(#pane-marketing,#pane-commercial) .km-results{max-height:580px;overflow:auto}
+:is(#pane-marketing,#pane-commercial) .km-result textarea{width:100%;min-height:70px;font-size:11px;padding:7px;border:1px solid var(--mi-line);border-radius:6px}
+:is(#pane-marketing,#pane-commercial) .km-dest{font-size:12px;display:flex;justify-content:space-between;gap:8px;overflow-wrap:anywhere;margin-top:5px}
+@media(max-width:420px){:is(#pane-marketing,#pane-commercial) .km-channels{grid-template-columns:1fr}}
+:is(#pane-marketing,#pane-commercial) .km-search-results{border:1px solid #d8cce2;border-radius:8px;max-height:240px;overflow:auto;background:#fff;padding:8px;margin:4px 0} :is(#pane-marketing,#pane-commercial) .km-search-results[hidden]{display:none} :is(#pane-marketing,#pane-commercial) .km-search-results p{margin:4px 6px;font-size:12px} :is(#pane-marketing,#pane-commercial) .km-search-choice{display:block;width:100%;text-align:left;border:0;background:#fff;color:inherit;padding:10px 8px;border-radius:5px;cursor:pointer;font:inherit;font-size:13px} :is(#pane-marketing,#pane-commercial) .km-search-choice:hover,:is(#pane-marketing,#pane-commercial) .km-search-choice:focus-visible{background:#f2eaf8;outline:2px solid #674383;outline-offset:-2px}
 /* Shared visual identity: use the existing marketing palette consistently. */
 header{background:#2d1748;color:#fff}
 header .brand{font-family:'DM Serif Display',Georgia,serif;font-size:22px;font-weight:400;letter-spacing:0;color:#fff}
 header .brand-sub{font-family:'Outfit',sans-serif;font-size:10px;color:#e8ddf3;font-weight:500;letter-spacing:.12em}
 .nav-item{font-family:'Outfit',sans-serif;color:#66527d}
 .section-title{font-family:'Outfit',sans-serif;font-weight:600;font-size:20px;letter-spacing:-.02em}
-#pane-marketing .mi-hero .mi-kicker{color:#e8ddf3}
+:is(#pane-marketing,#pane-commercial) .mi-hero .mi-kicker{color:#e8ddf3}
 #kmReportBreakdown[hidden]{display:none}
+
+#kmCommercialBreakdown[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -385,6 +387,7 @@ header .brand-sub{font-family:'Outfit',sans-serif;font-size:10px;color:#e8ddf3;f
     <button class="nav-item" id="nav-pricing" onclick="showPane('pricing')">💷 Pricing</button>
     <button class="nav-item" id="nav-collaborators" onclick="showPane('collaborators')">💜 Collaborators</button>
     <button class="nav-item" id="nav-marketing" onclick="showPane('marketing')">Marketing</button>
+    <button class="nav-item" id="nav-commercial" style="display:none" onclick="showPane('commercial')">Commercial Performance</button>
     <button class="nav-item" id="nav-settings" onclick="showPane('settings')">⚙ Settings</button>
   </nav>
   <div class="main">
@@ -417,6 +420,21 @@ header .brand-sub{font-family:'Outfit',sans-serif;font-size:10px;color:#e8ddf3;f
       </div>
     </div>
 
+    <div id="pane-commercial" style="display:none;">
+ <div class="mi-hero"><div><p class="mi-kicker">Private owner workspace</p><h1>Commercial Performance</h1></div><div class="mi-hero-aside"><small>Access</small><strong>Owner only</strong></div></div>
+ <section class="mi-section" aria-labelledby="kmCommercialHeading">
+  <div class="mi-heading"><div><h2 id="kmCommercialHeading">Commercial overview</h2><p>Completed WooCommerce orders and attributed gross order values.</p></div></div>
+  <div class="mi-grid">
+   <div class="mi-kpi"><span>Gross completed order value</span><strong id="kmReportGross">–</strong><small>Includes tax and shipping where recorded</small></div>
+   <div class="mi-kpi"><span>Average completed order value</span><strong id="kmCommercialAov">–</strong><small>Gross order value / completed orders</small></div>
+   <div class="mi-kpi"><span>Completed orders</span><strong id="kmCommercialOrders">–</strong><small>WooCommerce</small></div>
+   <div class="mi-kpi"><span>AI-referred orders</span><strong id="kmCommercialAI">–</strong><small>Recorded order attribution</small></div>
+  </div>
+  <p class="mi-note" id="kmCommercialStatus" role="status">Open this tab to load the private snapshot.</p>
+  <div class="card" id="kmCommercialBreakdown" hidden><div class="card-head"><h3 class="card-title">Gross order value by source</h3><span class="mi-muted">WooCommerce attribution</span></div><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Source</th><th>Medium</th><th>Orders</th><th>Gross order value</th></tr></thead><tbody id="kmCommercialRows"></tbody></table></div></div>
+  <p class="mi-note">Gross order value is not net revenue or profit. Expenses, refunds, net revenue, campaign revenue, sales trends, period comparisons and ROI are not yet available in this snapshot.</p>
+ </section>
+</div>
     <div id="pane-marketing" style="display:none;">
  <div class="mi-hero">
   <div><p class="mi-kicker">Growth &amp; insights</p><h1>Marketing intelligence</h1></div>
@@ -426,12 +444,12 @@ header .brand-sub{font-family:'Outfit',sans-serif;font-size:10px;color:#e8ddf3;f
  <section class="mi-section" id="mi-performance" aria-labelledby="mi-performance-heading">
   <div class="mi-heading"><div><h2 id="mi-performance-heading">Performance overview</h2><p>Core measures of marketing effectiveness</p></div></div>
   <div class="mi-grid">
-   <div class="mi-kpi"><span>Completed order value</span><strong id="kmReportGross">–</strong><small>Gross order totals · WooCommerce</small></div>
+   <div class="mi-kpi"><span>AI share of orders</span><strong id="kmReportAIShare">–</strong><small>Share of completed orders</small></div>
    <div class="mi-kpi"><span>Completed orders</span><strong id="kmReportOrders">–</strong><small>WooCommerce · completed status</small></div>
    <div class="mi-kpi"><span>Conversion rate</span><strong>–</strong><small>GA4 connection pending</small></div>
    <div class="mi-kpi"><span>AI-referred orders</span><strong id="kmReportAI">–</strong><small>WooCommerce recorded source</small></div>
   </div>
-  <p class="mi-note" id="kmReportStatus" role="status">Loading reporting snapshot.</p><div class="card" id="kmReportBreakdown" hidden><div class="card-head"><h3 class="card-title">Recorded order sources</h3><span class="mi-muted">WooCommerce attribution</span></div><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Source</th><th>Medium</th><th>Orders</th><th>Gross order value</th></tr></thead><tbody id="kmReportRows"></tbody></table></div><p class="mi-note">Order totals include recorded shipping and tax where applicable; not net revenue or profit. Completed orders only, grouped by recorded source. No traffic or conversion rates inferred.</p></div>
+  <p class="mi-note" id="kmReportStatus" role="status">Loading reporting snapshot.</p><div class="card" id="kmReportBreakdown" hidden><div class="card-head"><h3 class="card-title">Recorded order sources</h3><span class="mi-muted">WooCommerce attribution</span></div><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Source</th><th>Medium</th><th>Orders</th><th>Share of orders</th></tr></thead><tbody id="kmReportRows"></tbody></table></div><p class="mi-note">Percentages are based on all completed orders, not site visits. Conversion rate and detailed campaign results require additional data connections.</p></div>
  </section>
  <section class="mi-section" id="mi-campaigns" aria-labelledby="mi-campaign-heading">
   <div class="mi-heading"><div><h2 id="mi-campaign-heading">Campaign link builder</h2><p>Create consistent, trackable links for every external campaign.</p></div></div>
@@ -929,6 +947,7 @@ async function applySession(session){
   const {data:member,error:memberError}=await sbClient.from('kn_dashboard_members').select('role').eq('user_id',userData.user.id).maybeSingle();
   if(memberError||!member)throw Error('This account has not been approved for the KN dashboard.');
   currentUser=member.role;activeAuthId=userData.user.id;
+  kmClearCommercial();document.getElementById("nav-commercial").style.display=currentUser==="owner"?"":"none";
   if(currentUser!=='collab_coordinator')await loadAll();
   else {document.querySelectorAll('.nav-item').forEach(el=>{if(!['nav-collaborators','nav-marketing'].includes(el.id))el.style.display='none';});document.getElementById('syncStatus').textContent='Collaborator access';document.getElementById('knPasswordBtn').style.display='inline-flex';}
   document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';
@@ -985,14 +1004,17 @@ async function saveFx(){await saveSetDB('fx',fxRates);toast('Exchange rates save
 
 // PANES
 function showPane(name){
+  if(name==="commercial"&&currentUser!=="owner")return;
+  if(name!=="commercial")kmClearCommercial();
   if(currentUser==='collab_coordinator'&&!['collaborators','marketing'].includes(name))return;
-  ['dashboard','ingredients','packaging','products','pricing','production','collaborators','marketing','settings'].forEach(p=>{document.getElementById('pane-'+p).style.display=p===name?'block':'none';document.getElementById('nav-'+p).classList.toggle('active',p===name);});
+  ['dashboard','ingredients','packaging','products','pricing','production','collaborators','marketing','commercial','settings'].forEach(p=>{document.getElementById('pane-'+p).style.display=p===name?'block':'none';document.getElementById('nav-'+p).classList.toggle('active',p===name);});
   if(name==='collaborators'){knLoadTemplate();loadCollaborators(true);}
   if(name==='production'){
     if(typeof window.renderProduction==='function')window.renderProduction();
     else document.getElementById('prodContent').textContent='Production controls could not load. Refresh this page in Safari or Chrome.';
   }
   if(name==='marketing'){kmOpen();kmReportLoad();}
+  if(name==='commercial')kmCommercialLoad();
   if(name==='dashboard')renderDashboard();
   if(name==='ingredients')renderIngTable();
   if(name==='packaging')renderPkgTable();
@@ -1029,7 +1051,31 @@ function kmRenderLibrary(){const q=kmEl('kmLibrarySearch').value.toLowerCase().t
 async function kmLoadLibrary(){try{const {data,error}=await sbClient.from('kn_marketing_links').select('id,created_at,creator_role,product_name,destination,campaign,channel,source,medium,placement,keyword,url').order('created_at',{ascending:false}).limit(1000);if(error)throw error;kmLibrary=data||[];kmRenderLibrary();}catch(e){kmEl('kmLibraryStatus').textContent='Library unavailable: '+(e.message||'Try refreshing.');}}
 async function kmOpen(){if(!kmInit){kmInit=true;const n=new Date();kmEl('kmMonth').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');kmChannelsRender();}if(kmLoading)return;kmLoading=true;try{const {data,error}=await sbClient.from('kn_marketing_products').select('product_id,name,url,imported_at').order('name');if(error)throw error;kmProducts=data||[];kmProductsRender();kmEl('kmCatalogStatus').textContent=kmProducts.length+' products · imported from WooCommerce'+(kmProducts[0]?.imported_at?' '+new Date(kmProducts[0].imported_at).toLocaleDateString('en-GB'):'')+'.';}catch(e){kmEl('kmCatalogStatus').textContent='Catalogue unavailable. Enter a URL manually. '+(e.message||'');}finally{kmLoading=false;}await kmLoadLibrary();}
 
-async function kmReportLoad(){const owner=activeAuthId;const status=kmEl('kmReportStatus'),box=kmEl('kmReportBreakdown'),body=kmEl('kmReportRows');for(const id of ['kmReportGross','kmReportOrders','kmReportAI'])kmEl(id).textContent='–';box.hidden=true;body.replaceChildren();if(currentUser!=='owner'){status.textContent='Financial reporting is currently available to the dashboard owner only.';return;}status.textContent='Loading reporting snapshot.';try{const {data,error}=await sbClient.from('kn_marketing_report_snapshots').select('period_start,period_end,imported_at,currency,completed_orders,gross_order_value,ai_orders,source_breakdown').order('imported_at',{ascending:false}).limit(1).maybeSingle();if(owner!==activeAuthId||currentUser!=='owner')return;if(error)throw error;if(!data){status.textContent='No reporting snapshot available.';return;}const money=v=>new Intl.NumberFormat('en-GB',{style:'currency',currency:data.currency}).format(Number(v));const date=v=>new Date(v).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'});kmEl('kmReportGross').textContent=money(data.gross_order_value);kmEl('kmReportOrders').textContent=String(data.completed_orders);kmEl('kmReportAI').textContent=String(data.ai_orders);for(const row of data.source_breakdown||[]){const tr=document.createElement('tr');for(const v of [row.source,row.medium,row.orders,money(row.gross)])tr.append(kmNode('td',String(v)));body.append(tr);}box.hidden=false;status.textContent='Historical snapshot: '+date(data.period_start)+' to '+date(data.period_end)+'. Imported '+date(data.imported_at)+'. Automatic refresh not connected.';}catch(e){if(owner===activeAuthId&&currentUser==='owner')status.textContent='Reporting unavailable: '+(e.message||'Try refreshing.');}}
+function kmReportDate(v){return new Date(v).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'});}
+function kmSnapshotLabel(d){return 'Historical snapshot: '+kmReportDate(d.period_start)+' to '+kmReportDate(d.period_end)+'. Imported '+kmReportDate(d.imported_at)+'. Weekly refresh configured; latest refresh shown here.';}
+function kmShare(n,total){return Number(total)>0?(100*Number(n)/Number(total)).toFixed(1)+'%':'–';}
+async function kmReportLoad(){
+ const sessionId=activeAuthId,status=kmEl('kmReportStatus'),box=kmEl('kmReportBreakdown'),body=kmEl('kmReportRows');
+ for(const id of ['kmReportOrders','kmReportAI','kmReportAIShare'])kmEl(id).textContent='–';
+ box.hidden=true;body.replaceChildren();status.textContent='Loading reporting snapshot.';
+ try{const {data,error}=await sbClient.from('kn_marketing_team_snapshots').select('period_start,period_end,imported_at,completed_orders,ai_orders,source_breakdown').order('imported_at',{ascending:false}).limit(1).maybeSingle();
+ if(sessionId!==activeAuthId||!currentUser)return;if(error)throw error;if(!data){status.textContent='No reporting snapshot available.';return;}
+ kmEl('kmReportOrders').textContent=String(data.completed_orders);kmEl('kmReportAI').textContent=String(data.ai_orders);kmEl('kmReportAIShare').textContent=kmShare(data.ai_orders,data.completed_orders);
+ for(const row of data.source_breakdown||[]){const tr=document.createElement('tr');for(const v of [row.source,row.medium,row.orders,kmShare(row.orders,data.completed_orders)])tr.append(kmNode('td',String(v??'Unknown')));body.append(tr);}
+ box.hidden=false;status.textContent=kmSnapshotLabel(data);
+ }catch(e){if(sessionId===activeAuthId&&currentUser)status.textContent='Reporting unavailable: '+(e.message||'Try refreshing.');}
+}
+let kmCommercialRequest=0;
+function kmClearCommercial(){kmCommercialRequest++;for(const id of ['kmReportGross','kmCommercialAov','kmCommercialOrders','kmCommercialAI'])kmEl(id).textContent='–';kmEl('kmCommercialBreakdown').hidden=true;kmEl('kmCommercialRows').replaceChildren();kmEl('kmCommercialStatus').textContent='Open this tab to load the private snapshot.';}
+async function kmCommercialLoad(){kmClearCommercial();if(currentUser!=='owner')return;const request=kmCommercialRequest,owner=activeAuthId,status=kmEl('kmCommercialStatus'),body=kmEl('kmCommercialRows');status.textContent='Loading private reporting snapshot.';
+ try{const {data,error}=await sbClient.from('kn_marketing_report_snapshots').select('period_start,period_end,imported_at,currency,completed_orders,gross_order_value,ai_orders,source_breakdown').order('imported_at',{ascending:false}).limit(1).maybeSingle();
+ if(owner!==activeAuthId||currentUser!=='owner'||request!==kmCommercialRequest)return;if(error)throw error;if(!data){status.textContent='No reporting snapshot available.';return;}
+ const money=v=>new Intl.NumberFormat('en-GB',{style:'currency',currency:data.currency}).format(Number(v));
+ kmEl('kmReportGross').textContent=money(data.gross_order_value);kmEl('kmCommercialAov').textContent=data.completed_orders>0?money(data.gross_order_value/data.completed_orders):'–';kmEl('kmCommercialOrders').textContent=String(data.completed_orders);kmEl('kmCommercialAI').textContent=String(data.ai_orders);
+ for(const row of data.source_breakdown||[]){const tr=document.createElement('tr');for(const v of [row.source,row.medium,row.orders,money(row.gross)])tr.append(kmNode('td',String(v??'Unknown')));body.append(tr);}
+ kmEl('kmCommercialBreakdown').hidden=false;status.textContent=kmSnapshotLabel(data);
+ }catch(e){if(owner===activeAuthId&&currentUser==='owner'&&request===kmCommercialRequest)status.textContent='Reporting unavailable: '+(e.message||'Try refreshing.');}
+}
 
 // INGREDIENT HELPERS
 function cheapestGBPPrice(ing,type){
