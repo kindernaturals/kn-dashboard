@@ -330,6 +330,23 @@ select{border-radius:7px;border:1px solid rgba(107,53,168,0.2);padding:7px 10px;
 @media(max-width:760px){#pane-marketing .mi-hero{padding:22px;align-items:flex-start;flex-direction:column;gap:14px}#pane-marketing .mi-hero-aside{border-left:0;padding:0}#pane-marketing .mi-grid,#pane-marketing .mi-sources{grid-template-columns:repeat(2,minmax(0,1fr))}#pane-marketing .mi-workspace{grid-template-columns:1fr}#pane-marketing .mi-output{border-left:0;border-top:1px solid var(--mi-line)}}
 @media(max-width:420px){#pane-marketing .mi-fields,#pane-marketing .mi-sources{grid-template-columns:1fr}#pane-marketing .mi-form,#pane-marketing .mi-output{padding:17px}#pane-marketing .mi-kpi{padding:11px}#pane-marketing .mi-subnav a{padding:8px;font-size:12px}}
 
+
+#pane-marketing .mi-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#pane-marketing .mi-actions .btn{min-height:34px}
+#pane-marketing .mi-entry{background:#fff;border:1px solid var(--mi-line);padding:12px;border-radius:9px;margin:0 0 9px;display:grid;gap:9px;min-width:0}
+#pane-marketing .mi-entry-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#pane-marketing .mi-entry-head strong{font-size:13px;color:var(--mi-ink)}
+#pane-marketing .mi-entry .btn{justify-self:start}
+#pane-marketing .mi-results{margin-top:15px}
+#pane-marketing .mi-link-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--mi-line)}
+#pane-marketing .mi-link-row strong{font-size:14px;font-weight:600}
+#pane-marketing .mi-link-row .mi-url{font-family:'DM Mono',monospace;font-size:11px;overflow-wrap:anywhere;color:var(--mi-muted);margin-top:5px}
+#pane-marketing .mi-link-row .mi-meta{font-size:12px;color:var(--mi-muted)}
+#pane-marketing .mi-link-row .mi-actions{justify-content:flex-end}
+#pane-marketing .mi-link-row .btn{min-height:36px}
+#pane-marketing .mi-output .mi-entry .field label{font-size:12px}
+@media(max-width:600px){#pane-marketing .mi-link-row{grid-template-columns:1fr}#pane-marketing .mi-link-row .mi-actions{justify-content:flex-start}}
+
 </style>
 </head>
 <body>
@@ -402,7 +419,7 @@ select{border-radius:7px;border:1px solid rgba(107,53,168,0.2);padding:7px 10px;
   <div><p class="mi-kicker">Growth &amp; insights</p><h1>Marketing intelligence</h1></div>
   <div class="mi-hero-aside"><small>Workspace</small><strong>Campaigns &amp; performance</strong></div>
  </div>
- <nav class="mi-subnav" aria-label="Marketing workspace"><a href="#mi-performance" onclick="event.preventDefault();document.getElementById('mi-performance').scrollIntoView({block:'start'})">Performance</a><a href="#mi-campaigns" onclick="event.preventDefault();document.getElementById('mi-campaigns').scrollIntoView({block:'start'})">Campaign builder</a><a href="#mi-measurement" onclick="event.preventDefault();document.getElementById('mi-measurement').scrollIntoView({block:'start'})">Data sources</a></nav>
+ <nav class="mi-subnav" aria-label="Marketing workspace"><a href="#mi-performance" onclick="event.preventDefault();document.getElementById('mi-performance').scrollIntoView({block:'start'})">Performance</a><a href="#mi-campaigns" onclick="event.preventDefault();document.getElementById('mi-campaigns').scrollIntoView({block:'start'})">Campaign builder</a><a href="#mi-library" onclick="event.preventDefault();document.getElementById('mi-library').scrollIntoView({block:'start'})">Campaign library</a><a href="#mi-measurement" onclick="event.preventDefault();document.getElementById('mi-measurement').scrollIntoView({block:'start'})">Data sources</a></nav>
  <section class="mi-section" id="mi-performance" aria-labelledby="mi-performance-heading">
   <div class="mi-heading"><div><h2 id="mi-performance-heading">Performance overview</h2><p>Core measures of marketing effectiveness</p></div></div>
   <div class="mi-grid">
@@ -414,29 +431,23 @@ select{border-radius:7px;border:1px solid rgba(107,53,168,0.2);padding:7px 10px;
   <p class="mi-note">Performance figures will appear here once the reporting connection is configured.</p>
  </section>
  <section class="mi-section" id="mi-campaigns" aria-labelledby="mi-campaign-heading">
-  <div class="mi-heading"><div><h2 id="mi-campaign-heading">Campaign link builder</h2><p>Create consistent, trackable links for every external campaign.</p></div></div>
-  <div class="mi-workspace">
-   <div class="mi-form"><h3>01 / Campaign details</h3><p class="mi-muted">Choose a destination and tell us where the link will be shared.</p>
-    <div class="mi-fields">
-     <div class="field mi-wide"><label for="knUtmUrl">Destination URL</label><input id="knUtmUrl" type="url" value="https://kindernaturals.co.uk/" oninput="knBuildUtm()"><span class="mi-field-hint">Paste a product, collection or landing page link.</span></div>
-     <div class="field mi-wide"><label for="knUtmPreset">Marketing channel</label><select id="knUtmPreset" onchange="knUtmPresetChange()">
-          <option value="threads|social">Threads</option><option value="instagram|social">Instagram</option><option value="facebook|social">Facebook</option><option value="tiktok|social">TikTok</option><option value="youtube|video">YouTube</option><option value="whatsapp|messaging">WhatsApp</option><option value="klaviyo|email">Klaviyo</option><option value="event|qr">Event QR code</option><option value="ambassador|affiliate">Ambassador</option><option value="wholesale|email">Wholesale outreach</option><option value="linkedin|social">LinkedIn</option>
-        </select></div>
-     <div class="field"><label for="knUtmSource">Source</label><input id="knUtmSource" value="threads" oninput="knBuildUtm()"></div>
-     <div class="field"><label for="knUtmMedium">Medium</label><input id="knUtmMedium" value="social" oninput="knBuildUtm()"></div>
-     <div class="field mi-wide"><label for="knUtmCampaign">Campaign name (required)</label><input id="knUtmCampaign" placeholder="e.g. social_selling" oninput="knBuildUtm()"><span class="mi-field-hint">Use one consistent name across the campaign.</span></div>
-     <div class="field"><label for="knUtmContent">Content / placement</label><input id="knUtmContent" placeholder="e.g. batana_reply" oninput="knBuildUtm()"><span class="mi-field-hint">Optional creative or CTA</span></div>
-     <div class="field"><label for="knUtmTerm">Keyword</label><input id="knUtmTerm" placeholder="Optional" oninput="knBuildUtm()"></div>
-    </div>
-   </div>
-   <div class="mi-output"><h3>02 / Your tracked link</h3><p class="mi-muted">The link updates automatically as you complete the campaign details.</p>
-    <div class="field"><label for="knUtmOutput">Ready-to-share URL</label><textarea id="knUtmOutput" readonly rows="4" placeholder="Your generated link will appear here."></textarea></div>
-    <button type="button" class="btn btn-purple mi-copy" id="knUtmCopy" disabled onclick="knCopyUtm()">Copy tracked link</button><p id="knUtmStatus" aria-live="polite">Enter a campaign name to generate your link.</p>
-    <div class="mi-rules"><strong>Tracking standards</strong><ul><li>Use tagged links for external campaigns only.</li><li>Keep campaign names consistent; use content to distinguish placements.</li><li>Never include customer names or personal information.</li></ul></div>
-   </div>
-  </div>
+ <div class="mi-heading"><div><h2 id="mi-campaign-heading">Campaign builder</h2><p>Create a campaign once, then generate links for your selected products and channels.</p></div></div>
+ <div class="mi-workspace"><div class="mi-form"><h3>01 / Products &amp; campaign</h3>
+ <div class="mi-fields"><div class="field mi-wide"><label for="miProductSearch">Search product catalogue</label><input id="miProductSearch" placeholder="Search by product name" oninput="miFilterProducts()"></div>
+ <div class="field mi-wide"><label for="miProductSelect">Select a product</label><select id="miProductSelect"><option value="">Select product</option></select><div class="mi-actions"><button class="btn btn-purple btn-sm" onclick="miAddProduct()">Add product</button><button class="btn btn-outline btn-sm" onclick="miAddDestination()">Custom destination</button><button class="btn btn-outline btn-sm" onclick="miLoadCatalogue(true)">Refresh catalogue</button></div><span class="mi-field-hint" id="miCatalogueStatus" role="status">Catalogue loading…</span></div>
+ <div class="mi-wide" id="miDestinations"></div>
+ <div class="field"><label for="miCampaignType">Campaign type</label><select id="miCampaignType" onchange="miAutoName();miInvalidate()"><option value="product_awareness">Product awareness</option><option value="giveaway">Giveaway</option><option value="product_launch">Product launch</option><option value="sale">Sale</option><option value="social_selling">Social selling</option><option value="product_education">Product education</option><option value="event">Event</option><option value="wholesale">Wholesale</option><option value="always_on">Always on</option><option value="other">Other</option></select></div>
+ <div class="field"><label for="miCampaignMonth">Campaign month</label><input id="miCampaignMonth" type="month" onchange="miAutoName();miInvalidate()"></div>
+ <div class="field mi-wide"><label for="miCampaignName">Campaign name</label><input id="miCampaignName" placeholder="batana_giveaway_dec2026" oninput="miNameManual=true;miInvalidate()"><div class="mi-actions"><button class="btn btn-outline btn-xs" onclick="miNameManual=false;miAutoName();miInvalidate()">Use automatic name</button></div><span class="mi-field-hint">Naming convention: product or theme_campaign type_monYYYY, e.g. batana_giveaway_dec2026. Use lowercase and underscores. Keep the name consistent across channels.</span></div>
+ <div class="field mi-wide"><label for="miKeyword">Keyword (optional)</label><input id="miKeyword" placeholder="Usually blank for organic social" oninput="miInvalidate()"></div></div>
+ </div><div class="mi-output"><h3>02 / Channels &amp; placements</h3><p class="mi-muted">Choose as many channels as needed. Add another placement without re-entering campaign details.</p>
+ <div id="miChannels"></div><div class="mi-actions"><button class="btn btn-outline btn-sm" onclick="miAddChannel()">+ Add channel or placement</button><button class="btn btn-outline btn-sm" onclick="miAddSocial()">Add social channels</button></div>
+ <button class="btn btn-purple mi-copy" onclick="miGenerate()">Generate tracked links</button><p class="mi-muted">Each selected product is paired with each selected channel and placement.</p>
+ <div class="mi-rules"><strong>Tracking standards</strong><ul><li>Reuse the same link when destination, campaign, channel and placement are unchanged.</li><li>Create a new placement for content you want to measure separately.</li><li>Use external campaign links only. Never include personal information.</li></ul></div></div></div>
+ <div class="card mi-results"><div class="card-head"><span class="card-title">03 / Generated links</span><div class="mi-actions"><button id="miCopyAll" class="btn btn-outline btn-sm" onclick="miCopyBatch()" disabled>Copy all</button><button id="miSaveAll" class="btn btn-purple btn-sm" onclick="miSaveBatch()" disabled>Save to library</button></div></div><p id="miGenerateStatus" class="mi-muted" role="status">Select products and channels to generate links.</p><div id="miGenerated"></div></div>
  </section>
- <section class="mi-section" id="mi-measurement" aria-labelledby="mi-measurement-heading">
+ <section class="mi-section" id="mi-library" aria-labelledby="mi-library-heading"><div class="mi-heading"><div><h2 id="mi-library-heading">Campaign library</h2><p>Shared links for the team. Search, copy or duplicate a previous campaign link.</p></div><button class="btn btn-outline btn-sm" onclick="miLoadLibrary()">Refresh</button></div><div class="card"><div class="field"><label for="miLibrarySearch">Search saved links</label><input id="miLibrarySearch" placeholder="Product, campaign, channel or placement" oninput="miRenderLibrary()"></div><p id="miLibraryStatus" class="mi-note" role="status"></p><div id="miLibraryRows"></div></div></section>
+  <section class="mi-section" id="mi-measurement" aria-labelledby="mi-measurement-heading">
   <div class="mi-heading"><div><h2 id="mi-measurement-heading">Measurement framework</h2><p>What each data source contributes to the customer journey.</p></div></div>
   <div class="mi-sources">
    <article class="mi-source"><h3>WooCommerce</h3><p>Completed orders, sales value and products purchased.</p><small>Commerce performance</small></article>
@@ -978,27 +989,12 @@ function showPane(name){
     if(typeof window.renderProduction==='function')window.renderProduction();
     else document.getElementById('prodContent').textContent='Production controls could not load. Refresh this page in Safari or Chrome.';
   }
+  if(name==='marketing'&&typeof miInit==='function')miInit();
   if(name==='dashboard')renderDashboard();
   if(name==='ingredients')renderIngTable();
   if(name==='packaging')renderPkgTable();
   if(name==='pricing'){updatePricingSelectors();renderPricing();renderBundles();renderMixedBundles();}
 }
-
-function knUtmPresetChange(){const [source,medium]=document.getElementById('knUtmPreset').value.split('|');document.getElementById('knUtmSource').value=source;document.getElementById('knUtmMedium').value=medium;knBuildUtm();}
-function knBuildUtm(){
- const get=id=>document.getElementById(id), out=get('knUtmOutput'), status=get('knUtmStatus'), copy=get('knUtmCopy');
- out.value='';copy.disabled=true;
- const clean=v=>v.trim().toLowerCase().replace(/\s+/g,'_');
- try{
-  const url=new URL(get('knUtmUrl').value.trim());
-  if(url.protocol!=='https:'||!['kindernaturals.co.uk','www.kindernaturals.co.uk'].includes(url.hostname)||url.username||url.password)throw Error('Enter a valid HTTPS Kinder Naturals URL.');
-  const fields={utm_source:clean(get('knUtmSource').value),utm_medium:clean(get('knUtmMedium').value),utm_campaign:clean(get('knUtmCampaign').value),utm_content:clean(get('knUtmContent').value),utm_term:clean(get('knUtmTerm').value)};
-  if(!fields.utm_source||!fields.utm_medium||!fields.utm_campaign)throw Error('Source, medium and campaign are required.');
-  for(const [key,value] of Object.entries(fields)){if(value&&!/^[a-z0-9_.-]+$/.test(value))throw Error('Use letters, numbers, underscores, dots or hyphens in campaign fields.');if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);}
-  out.value=url.toString();copy.disabled=false;status.textContent='Link ready to copy.';
- }catch(e){status.textContent=e.message;}
-}
-async function knCopyUtm(){const out=document.getElementById('knUtmOutput');if(!out.value)return;try{await navigator.clipboard.writeText(out.value);document.getElementById('knUtmStatus').textContent='Link copied.';}catch(e){out.focus();out.select();document.getElementById('knUtmStatus').textContent='Select and copy the link manually.';}}
 
 // INGREDIENT HELPERS
 function cheapestGBPPrice(ing,type){
@@ -3121,6 +3117,7 @@ function renderFillSizes(batchUnit,usable,totalIngCost,labour){
 </script>
 <script src="./production-exports.js?v=20261114-fix3"></script>
 <script src="./production-simple.js?v=20261114-fix3"></script>
+<script src="./marketing-campaigns.js?v=20261207-1"></script>
 </body>
 </html>
 
