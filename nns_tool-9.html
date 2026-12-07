@@ -279,6 +279,57 @@ select{border-radius:7px;border:1px solid rgba(107,53,168,0.2);padding:7px 10px;
 #knDecisionFeedback:not(:empty){margin-top:8px;color:#392052;font-weight:600;}
 @media(max-width:760px){#pane-collaborators .kncrm-nav{grid-template-columns:repeat(2,minmax(0,1fr));}#pane-collaborators .kncrm-nav button{min-height:64px;font-size:14px;padding:10px;}}
 
+
+/* Marketing intelligence: scoped to this workspace only */
+#pane-marketing{--mi-ink:#25143c;--mi-muted:#665974;--mi-line:#e4dced;--mi-soft:#f7f3fb;color:var(--mi-ink)}
+#pane-marketing .mi-hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:29px 32px;border-radius:14px;background:linear-gradient(118deg,#2d1748,#513078 75%,#64418b);color:white;margin-bottom:20px;box-shadow:0 8px 24px #301b4b16}
+#pane-marketing .mi-hero:after{content:"";position:absolute;right:-65px;top:-135px;width:290px;height:290px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08;pointer-events:none}
+#pane-marketing .mi-hero>div{position:relative;z-index:1}
+#pane-marketing .mi-kicker{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:#a8e0d7;margin-bottom:7px}
+#pane-marketing .mi-hero h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 10px}
+#pane-marketing .mi-hero p{font-size:14px;color:#e8ddf3;max-width:510px;line-height:1.55}
+#pane-marketing .mi-hero-aside{border-left:1px solid #ffffff36;padding-left:19px;min-width:160px}
+#pane-marketing .mi-hero-aside small{font-size:11px;color:#d8c8ea;display:block}
+#pane-marketing .mi-hero-aside strong{display:block;font-size:16px;font-weight:500;color:white}
+#pane-marketing .mi-subnav{display:flex;gap:6px;background:#fff;border:1px solid var(--mi-line);border-radius:10px;padding:5px;margin-bottom:18px;overflow-x:auto}
+#pane-marketing .mi-subnav a{flex:1;text-align:center;white-space:nowrap;text-decoration:none;color:#523673;font-size:13px;font-weight:600;padding:9px 12px;border-radius:6px}
+#pane-marketing .mi-subnav a:hover,#pane-marketing .mi-subnav a:focus-visible{background:#eee6f8;color:#392052}
+#pane-marketing .mi-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+#pane-marketing .mi-heading h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
+#pane-marketing .mi-heading p,#pane-marketing .mi-muted{color:var(--mi-muted);font-size:13px;line-height:1.5}
+#pane-marketing .mi-section{margin-bottom:24px;scroll-margin-top:95px}
+#pane-marketing .mi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#pane-marketing .mi-kpi{background:#fff;border:1px solid var(--mi-line);border-radius:10px;padding:15px;min-width:0}
+#pane-marketing .mi-kpi strong{display:block;font-family:'DM Mono',monospace;font-weight:500;font-size:25px;line-height:1.4;color:#4d3370}
+#pane-marketing .mi-kpi span{font-size:12px;font-weight:600;display:block;color:#35264b}
+#pane-marketing .mi-kpi small{display:block;font-size:11px;color:var(--mi-muted);margin-top:4px}
+#pane-marketing .mi-note{font-size:12px;color:var(--mi-muted);margin-top:9px}
+#pane-marketing .mi-workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0;background:white;border:1px solid var(--mi-line);border-radius:13px;overflow:hidden;box-shadow:0 4px 18px #301b4b08}
+#pane-marketing .mi-form,#pane-marketing .mi-output{padding:23px;min-width:0}
+#pane-marketing .mi-output{background:var(--mi-soft);border-left:1px solid var(--mi-line);display:flex;flex-direction:column;gap:13px}
+#pane-marketing .mi-form h3,#pane-marketing .mi-output h3{font-size:16px;font-weight:600;line-height:1.3}
+#pane-marketing .mi-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin-top:18px}
+#pane-marketing .mi-wide{grid-column:1/-1}
+#pane-marketing .field label{font-size:12px;text-transform:none;letter-spacing:0;color:#49385d;font-weight:600}
+#pane-marketing .field input,#pane-marketing .field select,#pane-marketing .field textarea{font-size:14px;background:white;border:1px solid #cfc2df;border-radius:7px;min-height:42px;padding:9px 11px;min-width:0}
+#pane-marketing .field input:focus,#pane-marketing .field select:focus,#pane-marketing .field textarea:focus{outline:2px solid #a17ec7;outline-offset:1px}
+#pane-marketing .mi-field-hint{font-size:11px;color:var(--mi-muted);line-height:1.4}
+#pane-marketing .mi-output textarea{font-family:'DM Mono',monospace;font-size:12px;line-height:1.6;min-height:115px;resize:vertical;overflow-wrap:anywhere}
+#pane-marketing .mi-copy{min-height:44px;justify-content:center;width:100%;font-size:14px}
+#pane-marketing .mi-copy:disabled{opacity:.48;cursor:not-allowed}
+#pane-marketing #knUtmStatus{font-size:12px;min-height:20px;color:#554268;overflow-wrap:anywhere}
+#pane-marketing .mi-rules{border-top:1px solid var(--mi-line);padding-top:12px;margin-top:auto;color:var(--mi-muted);font-size:12px;line-height:1.65}
+#pane-marketing .mi-rules strong{display:block;color:var(--mi-ink);font-weight:600}
+#pane-marketing .mi-rules ul{padding-left:17px;margin-top:5px}
+#pane-marketing .mi-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#pane-marketing .mi-source{background:#fff;border:1px solid var(--mi-line);border-radius:10px;padding:15px;min-width:0}
+#pane-marketing .mi-source h3{font-size:14px;font-weight:600;margin-bottom:5px}
+#pane-marketing .mi-source p{font-size:12px;color:var(--mi-muted);line-height:1.5}
+#pane-marketing .mi-source small{display:block;margin-top:11px;color:#655375;font-size:11px;font-weight:500}
+#pane-marketing .mi-sources-footer{border-top:1px solid var(--mi-line);margin-top:13px;padding-top:11px}
+@media(max-width:760px){#pane-marketing .mi-hero{padding:22px;align-items:flex-start;flex-direction:column;gap:14px}#pane-marketing .mi-hero-aside{border-left:0;padding:0}#pane-marketing .mi-grid,#pane-marketing .mi-sources{grid-template-columns:repeat(2,minmax(0,1fr))}#pane-marketing .mi-workspace{grid-template-columns:1fr}#pane-marketing .mi-output{border-left:0;border-top:1px solid var(--mi-line)}}
+@media(max-width:420px){#pane-marketing .mi-fields,#pane-marketing .mi-sources{grid-template-columns:1fr}#pane-marketing .mi-form,#pane-marketing .mi-output{padding:17px}#pane-marketing .mi-kpi{padding:11px}#pane-marketing .mi-subnav a{padding:8px;font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -347,24 +398,57 @@ select{border-radius:7px;border:1px solid rgba(107,53,168,0.2);padding:7px 10px;
     </div>
 
     <div id="pane-marketing" style="display:none;">
-      <div class="section-head"><span class="section-title">Marketing intelligence</span></div>
-      <div class="card"><div class="card-head"><span class="card-title">Campaign link generator</span></div>
-        <p>Use a tagged link for every external campaign. Do not add UTMs to internal website links or include customer names, email addresses or other personal information.</p>
-        <div class="field"><label for="knUtmUrl">Destination URL</label><input id="knUtmUrl" type="url" value="https://kindernaturals.co.uk/" oninput="knBuildUtm()"></div>
-        <div class="field"><label for="knUtmPreset">Channel</label><select id="knUtmPreset" onchange="knUtmPresetChange()">
+ <div class="mi-hero">
+  <div><p class="mi-kicker">Kinder Naturals / Growth &amp; insights</p><h1>Marketing intelligence</h1><p>Understand what drives discovery, engagement and sales. Build trackable campaigns and keep every channel accountable.</p></div>
+  <div class="mi-hero-aside"><small>Workspace</small><strong>Campaigns &amp; performance</strong><small>Live reporting not connected</small></div>
+ </div>
+ <nav class="mi-subnav" aria-label="Marketing workspace"><a href="#mi-performance" onclick="event.preventDefault();document.getElementById('mi-performance').scrollIntoView({block:'start'})">Performance</a><a href="#mi-campaigns" onclick="event.preventDefault();document.getElementById('mi-campaigns').scrollIntoView({block:'start'})">Campaign builder</a><a href="#mi-measurement" onclick="event.preventDefault();document.getElementById('mi-measurement').scrollIntoView({block:'start'})">Data sources</a></nav>
+ <section class="mi-section" id="mi-performance" aria-labelledby="mi-performance-heading">
+  <div class="mi-heading"><div><h2 id="mi-performance-heading">Performance overview</h2><p>Core measures of marketing effectiveness</p></div><span class="mi-muted">Reporting setup</span></div>
+  <div class="mi-grid">
+   <div class="mi-kpi"><span>Website revenue</span><strong>–</strong><small>WooCommerce order value</small></div>
+   <div class="mi-kpi"><span>Completed orders</span><strong>–</strong><small>Website transactions</small></div>
+   <div class="mi-kpi"><span>Conversion rate</span><strong>–</strong><small>GA4 purchase conversion</small></div>
+   <div class="mi-kpi"><span>AI-referred orders</span><strong>–</strong><small>Recorded AI attribution</small></div>
+  </div>
+  <p class="mi-note">Live metrics are not connected yet. No estimated figures or private sales data are embedded in this dashboard.</p>
+ </section>
+ <section class="mi-section" id="mi-campaigns" aria-labelledby="mi-campaign-heading">
+  <div class="mi-heading"><div><h2 id="mi-campaign-heading">Campaign link builder</h2><p>Create consistent, trackable links for every external campaign.</p></div></div>
+  <div class="mi-workspace">
+   <div class="mi-form"><h3>01 / Campaign details</h3><p class="mi-muted">Choose a destination and tell us where the link will be shared.</p>
+    <div class="mi-fields">
+     <div class="field mi-wide"><label for="knUtmUrl">Destination URL</label><input id="knUtmUrl" type="url" value="https://kindernaturals.co.uk/" oninput="knBuildUtm()"><span class="mi-field-hint">Paste a product, collection or landing page link.</span></div>
+     <div class="field mi-wide"><label for="knUtmPreset">Marketing channel</label><select id="knUtmPreset" onchange="knUtmPresetChange()">
           <option value="threads|social">Threads</option><option value="instagram|social">Instagram</option><option value="facebook|social">Facebook</option><option value="tiktok|social">TikTok</option><option value="youtube|video">YouTube</option><option value="whatsapp|messaging">WhatsApp</option><option value="klaviyo|email">Klaviyo</option><option value="event|qr">Event QR code</option><option value="ambassador|affiliate">Ambassador</option><option value="wholesale|email">Wholesale outreach</option><option value="linkedin|social">LinkedIn</option>
         </select></div>
-        <div class="field"><label for="knUtmSource">Source</label><input id="knUtmSource" value="threads" oninput="knBuildUtm()"></div>
-        <div class="field"><label for="knUtmMedium">Medium</label><input id="knUtmMedium" value="social" oninput="knBuildUtm()"></div>
-        <div class="field"><label for="knUtmCampaign">Campaign (required)</label><input id="knUtmCampaign" placeholder="e.g. social_selling" oninput="knBuildUtm()"></div>
-        <div class="field"><label for="knUtmContent">Content / placement (optional)</label><input id="knUtmContent" placeholder="e.g. batana_reply" oninput="knBuildUtm()"></div>
-        <div class="field"><label for="knUtmTerm">Keyword (optional)</label><input id="knUtmTerm" oninput="knBuildUtm()"></div>
-        <div class="field"><label for="knUtmOutput">Tracked link</label><textarea id="knUtmOutput" readonly rows="3"></textarea></div>
-        <button type="button" class="btn btn-purple btn-sm" id="knUtmCopy" disabled onclick="knCopyUtm()">Copy link</button>
-        <p id="knUtmStatus" aria-live="polite"></p>
-      </div>
-      <div class="card"><div class="card-head"><span class="card-title">Measurement guide</span></div><p>Use WooCommerce for completed order values, PixelYourSite for first and last recorded visits, GA4 for sessions and conversion rates, Search Console for search visibility, Klaviyo for email performance and Metricool for social engagement. Keep first-touch and last-touch totals separate. Live reporting is not connected in this section yet.</p><p>Do not sum attributed revenue across platforms. Use a consistent campaign name and distinguish specific content in utm_content.</p></div>
+     <div class="field"><label for="knUtmSource">Source</label><input id="knUtmSource" value="threads" oninput="knBuildUtm()"></div>
+     <div class="field"><label for="knUtmMedium">Medium</label><input id="knUtmMedium" value="social" oninput="knBuildUtm()"></div>
+     <div class="field mi-wide"><label for="knUtmCampaign">Campaign name (required)</label><input id="knUtmCampaign" placeholder="e.g. social_selling" oninput="knBuildUtm()"><span class="mi-field-hint">Use one consistent name across the campaign.</span></div>
+     <div class="field"><label for="knUtmContent">Content / placement</label><input id="knUtmContent" placeholder="e.g. batana_reply" oninput="knBuildUtm()"><span class="mi-field-hint">Optional creative or CTA</span></div>
+     <div class="field"><label for="knUtmTerm">Keyword</label><input id="knUtmTerm" placeholder="Optional" oninput="knBuildUtm()"></div>
     </div>
+   </div>
+   <div class="mi-output"><h3>02 / Your tracked link</h3><p class="mi-muted">The link updates automatically as you complete the campaign details.</p>
+    <div class="field"><label for="knUtmOutput">Ready-to-share URL</label><textarea id="knUtmOutput" readonly rows="4" placeholder="Your generated link will appear here."></textarea></div>
+    <button type="button" class="btn btn-purple mi-copy" id="knUtmCopy" disabled onclick="knCopyUtm()">Copy tracked link</button><p id="knUtmStatus" aria-live="polite">Enter a campaign name to generate your link.</p>
+    <div class="mi-rules"><strong>Tracking standards</strong><ul><li>Use tagged links for external campaigns only.</li><li>Keep campaign names consistent; use content to distinguish placements.</li><li>Never include customer names or personal information.</li></ul></div>
+   </div>
+  </div>
+ </section>
+ <section class="mi-section" id="mi-measurement" aria-labelledby="mi-measurement-heading">
+  <div class="mi-heading"><div><h2 id="mi-measurement-heading">Measurement framework</h2><p>What each data source contributes to the customer journey.</p></div></div>
+  <div class="mi-sources">
+   <article class="mi-source"><h3>WooCommerce</h3><p>Completed orders, sales value and products purchased.</p><small>Commerce performance</small></article>
+   <article class="mi-source"><h3>PixelYourSite</h3><p>First and last recorded visits, referral sources and campaign tags.</p><small>Customer attribution</small></article>
+   <article class="mi-source"><h3>Google Analytics 4</h3><p>Sessions, landing pages and purchase conversion.</p><small>Website behaviour</small></article>
+   <article class="mi-source"><h3>Search Console</h3><p>Search visibility, queries and organic search clicks.</p><small>Search discovery</small></article>
+   <article class="mi-source"><h3>Klaviyo</h3><p>Email campaigns, automated flows and attributed sales.</p><small>Lifecycle marketing</small></article>
+   <article class="mi-source"><h3>Metricool</h3><p>Social reach, engagement and content performance.</p><small>Social intelligence</small></article>
+  </div>
+  <p class="mi-note mi-sources-footer">Keep first-touch and last-touch measures separate. Do not add attributed revenue across platforms. Dashboard data integrations are not live yet.</p>
+ </section>
+</div>
     <div id="pane-collaborators" style="display:none;">
  <div class="kncrm-heading"><div><p class="kncrm-eyebrow">KINDER NATURALS / CREATOR RELATIONSHIPS</p><h1>Collaborator programme</h1><p class="kncrm-muted">From application to ongoing collaboration.</p></div><button class="btn btn-outline" onclick="knRefresh()">Refresh applications</button></div>
  <nav class="kncrm-nav" aria-label="Collaborator sections">
