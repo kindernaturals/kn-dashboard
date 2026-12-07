@@ -342,6 +342,14 @@ select{border-radius:7px;border:1px solid rgba(107,53,168,0.2);padding:7px 10px;
 #pane-marketing .km-dest{font-size:12px;display:flex;justify-content:space-between;gap:8px;overflow-wrap:anywhere;margin-top:5px}
 @media(max-width:420px){#pane-marketing .km-channels{grid-template-columns:1fr}}
 #pane-marketing .km-search-results{border:1px solid #d8cce2;border-radius:8px;max-height:240px;overflow:auto;background:#fff;padding:8px;margin:4px 0} #pane-marketing .km-search-results[hidden]{display:none} #pane-marketing .km-search-results p{margin:4px 6px;font-size:12px} #pane-marketing .km-search-choice{display:block;width:100%;text-align:left;border:0;background:#fff;color:inherit;padding:10px 8px;border-radius:5px;cursor:pointer;font:inherit;font-size:13px} #pane-marketing .km-search-choice:hover,#pane-marketing .km-search-choice:focus-visible{background:#f2eaf8;outline:2px solid #674383;outline-offset:-2px}
+/* Shared visual identity: use the existing marketing palette consistently. */
+header{background:#2d1748;color:#fff}
+header .brand{font-family:'DM Serif Display',Georgia,serif;font-size:22px;font-weight:400;letter-spacing:0;color:#fff}
+header .brand-sub{font-family:'Outfit',sans-serif;font-size:10px;color:#e8ddf3;font-weight:500;letter-spacing:.12em}
+.nav-item{font-family:'Outfit',sans-serif;color:#66527d}
+.section-title{font-family:'Outfit',sans-serif;font-weight:600;font-size:20px;letter-spacing:-.02em}
+#pane-marketing .mi-hero .mi-kicker{color:#e8ddf3}
+#kmReportBreakdown[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -418,12 +426,12 @@ select{border-radius:7px;border:1px solid rgba(107,53,168,0.2);padding:7px 10px;
  <section class="mi-section" id="mi-performance" aria-labelledby="mi-performance-heading">
   <div class="mi-heading"><div><h2 id="mi-performance-heading">Performance overview</h2><p>Core measures of marketing effectiveness</p></div></div>
   <div class="mi-grid">
-   <div class="mi-kpi"><span>Website revenue</span><strong>–</strong><small>WooCommerce order value</small></div>
-   <div class="mi-kpi"><span>Completed orders</span><strong>–</strong><small>Website transactions</small></div>
-   <div class="mi-kpi"><span>Conversion rate</span><strong>–</strong><small>GA4 purchase conversion</small></div>
-   <div class="mi-kpi"><span>AI-referred orders</span><strong>–</strong><small>Recorded AI attribution</small></div>
+   <div class="mi-kpi"><span>Completed order value</span><strong id="kmReportGross">–</strong><small>Gross order totals · WooCommerce</small></div>
+   <div class="mi-kpi"><span>Completed orders</span><strong id="kmReportOrders">–</strong><small>WooCommerce · completed status</small></div>
+   <div class="mi-kpi"><span>Conversion rate</span><strong>–</strong><small>GA4 connection pending</small></div>
+   <div class="mi-kpi"><span>AI-referred orders</span><strong id="kmReportAI">–</strong><small>WooCommerce recorded source</small></div>
   </div>
-  <p class="mi-note">Performance figures will appear here once the reporting connection is configured.</p>
+  <p class="mi-note" id="kmReportStatus" role="status">Loading reporting snapshot.</p><div class="card" id="kmReportBreakdown" hidden><div class="card-head"><h3 class="card-title">Recorded order sources</h3><span class="mi-muted">WooCommerce attribution</span></div><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Source</th><th>Medium</th><th>Orders</th><th>Gross order value</th></tr></thead><tbody id="kmReportRows"></tbody></table></div><p class="mi-note">Order totals include recorded shipping and tax where applicable; not net revenue or profit. Completed orders only, grouped by recorded source. No traffic or conversion rates inferred.</p></div>
  </section>
  <section class="mi-section" id="mi-campaigns" aria-labelledby="mi-campaign-heading">
   <div class="mi-heading"><div><h2 id="mi-campaign-heading">Campaign link builder</h2><p>Create consistent, trackable links for every external campaign.</p></div></div>
@@ -452,7 +460,7 @@ select{border-radius:7px;border:1px solid rgba(107,53,168,0.2);padding:7px 10px;
    <article class="mi-source"><h3>Klaviyo</h3><p>Email campaigns, automated flows and attributed sales.</p><small>Lifecycle marketing</small></article>
    <article class="mi-source"><h3>Metricool</h3><p>Social reach, engagement and content performance.</p><small>Social intelligence</small></article>
   </div>
-  <p class="mi-note mi-sources-footer">Keep first-touch and last-touch measures separate. Do not add attributed revenue across platforms. Dashboard data integrations are not live yet.</p>
+  <p class="mi-note mi-sources-footer">Keep first-touch and last-touch measures separate. Do not add attributed revenue across platforms. WooCommerce historical snapshot available to the owner; automatic refresh and remaining integrations are pending.</p>
  </section>
 </div>
     <div id="pane-collaborators" style="display:none;">
@@ -984,7 +992,7 @@ function showPane(name){
     if(typeof window.renderProduction==='function')window.renderProduction();
     else document.getElementById('prodContent').textContent='Production controls could not load. Refresh this page in Safari or Chrome.';
   }
-  if(name==='marketing')kmOpen();
+  if(name==='marketing'){kmOpen();kmReportLoad();}
   if(name==='dashboard')renderDashboard();
   if(name==='ingredients')renderIngTable();
   if(name==='packaging')renderPkgTable();
@@ -1020,6 +1028,8 @@ function kmDuplicate(r){kmExtra=[];kmExtraRender();const p=kmProducts.find(x=>x.
 function kmRenderLibrary(){const q=kmEl('kmLibrarySearch').value.toLowerCase().trim(),body=kmEl('kmLibrary');body.replaceChildren();const rows=kmLibrary.filter(r=>[r.campaign,r.product_name,r.channel,r.placement,r.destination].join(' ').toLowerCase().includes(q));for(const r of rows){const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td'),d=document.createElement('td'),f=document.createElement('td');a.append(kmNode('strong',r.campaign),kmNode('div',r.product_name,'mi-muted'));b.append(kmNode('span',r.channel),kmNode('div',r.placement||'General','mi-muted'));d.append(kmNode('span',new Date(r.created_at).toLocaleDateString('en-GB')),kmNode('div',({owner:'Owner',va:'VA',collab_coordinator:'Programme coordinator'})[r.creator_role]||r.creator_role,'mi-muted'));f.append(kmBtn('Copy',()=>kmCopy(r.url)),document.createTextNode(' '),kmBtn('Duplicate',()=>kmDuplicate(r)));tr.append(a,b,d,f);body.append(tr);}kmEl('kmLibraryStatus').textContent=rows.length+' of '+kmLibrary.length+' saved links'+(kmLibrary.length===1000?' (latest 1,000)':'')+(rows.length?'':'. No matching links.');}
 async function kmLoadLibrary(){try{const {data,error}=await sbClient.from('kn_marketing_links').select('id,created_at,creator_role,product_name,destination,campaign,channel,source,medium,placement,keyword,url').order('created_at',{ascending:false}).limit(1000);if(error)throw error;kmLibrary=data||[];kmRenderLibrary();}catch(e){kmEl('kmLibraryStatus').textContent='Library unavailable: '+(e.message||'Try refreshing.');}}
 async function kmOpen(){if(!kmInit){kmInit=true;const n=new Date();kmEl('kmMonth').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');kmChannelsRender();}if(kmLoading)return;kmLoading=true;try{const {data,error}=await sbClient.from('kn_marketing_products').select('product_id,name,url,imported_at').order('name');if(error)throw error;kmProducts=data||[];kmProductsRender();kmEl('kmCatalogStatus').textContent=kmProducts.length+' products · imported from WooCommerce'+(kmProducts[0]?.imported_at?' '+new Date(kmProducts[0].imported_at).toLocaleDateString('en-GB'):'')+'.';}catch(e){kmEl('kmCatalogStatus').textContent='Catalogue unavailable. Enter a URL manually. '+(e.message||'');}finally{kmLoading=false;}await kmLoadLibrary();}
+
+async function kmReportLoad(){const owner=activeAuthId;const status=kmEl('kmReportStatus'),box=kmEl('kmReportBreakdown'),body=kmEl('kmReportRows');for(const id of ['kmReportGross','kmReportOrders','kmReportAI'])kmEl(id).textContent='–';box.hidden=true;body.replaceChildren();if(currentUser!=='owner'){status.textContent='Financial reporting is currently available to the dashboard owner only.';return;}status.textContent='Loading reporting snapshot.';try{const {data,error}=await sbClient.from('kn_marketing_report_snapshots').select('period_start,period_end,imported_at,currency,completed_orders,gross_order_value,ai_orders,source_breakdown').order('imported_at',{ascending:false}).limit(1).maybeSingle();if(owner!==activeAuthId||currentUser!=='owner')return;if(error)throw error;if(!data){status.textContent='No reporting snapshot available.';return;}const money=v=>new Intl.NumberFormat('en-GB',{style:'currency',currency:data.currency}).format(Number(v));const date=v=>new Date(v).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'});kmEl('kmReportGross').textContent=money(data.gross_order_value);kmEl('kmReportOrders').textContent=String(data.completed_orders);kmEl('kmReportAI').textContent=String(data.ai_orders);for(const row of data.source_breakdown||[]){const tr=document.createElement('tr');for(const v of [row.source,row.medium,row.orders,money(row.gross)])tr.append(kmNode('td',String(v)));body.append(tr);}box.hidden=false;status.textContent='Historical snapshot: '+date(data.period_start)+' to '+date(data.period_end)+'. Imported '+date(data.imported_at)+'. Automatic refresh not connected.';}catch(e){if(owner===activeAuthId&&currentUser==='owner')status.textContent='Reporting unavailable: '+(e.message||'Try refreshing.');}}
 
 // INGREDIENT HELPERS
 function cheapestGBPPrice(ing,type){
