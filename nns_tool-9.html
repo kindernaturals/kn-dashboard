@@ -313,6 +313,7 @@ select{border-radius:7px;border:1px solid rgba(107,53,168,0.2);padding:7px 10px;
     <button class="nav-item" id="nav-production" onclick="showPane('production')">🧴 Production</button>
     <button class="nav-item" id="nav-pricing" onclick="showPane('pricing')">💷 Pricing</button>
     <button class="nav-item" id="nav-collaborators" onclick="showPane('collaborators')">💜 Collaborators</button>
+    <button class="nav-item" id="nav-marketing" onclick="showPane('marketing')">Marketing</button>
     <button class="nav-item" id="nav-settings" onclick="showPane('settings')">⚙ Settings</button>
   </nav>
   <div class="main">
@@ -345,6 +346,25 @@ select{border-radius:7px;border:1px solid rgba(107,53,168,0.2);padding:7px 10px;
       </div>
     </div>
 
+    <div id="pane-marketing" style="display:none;">
+      <div class="section-head"><span class="section-title">Marketing intelligence</span></div>
+      <div class="card"><div class="card-head"><span class="card-title">Campaign link generator</span></div>
+        <p>Use a tagged link for every external campaign. Do not add UTMs to internal website links or include customer names, email addresses or other personal information.</p>
+        <div class="field"><label for="knUtmUrl">Destination URL</label><input id="knUtmUrl" type="url" value="https://kindernaturals.co.uk/" oninput="knBuildUtm()"></div>
+        <div class="field"><label for="knUtmPreset">Channel</label><select id="knUtmPreset" onchange="knUtmPresetChange()">
+          <option value="threads|social">Threads</option><option value="instagram|social">Instagram</option><option value="facebook|social">Facebook</option><option value="tiktok|social">TikTok</option><option value="youtube|video">YouTube</option><option value="whatsapp|messaging">WhatsApp</option><option value="klaviyo|email">Klaviyo</option><option value="event|qr">Event QR code</option><option value="ambassador|affiliate">Ambassador</option><option value="wholesale|email">Wholesale outreach</option><option value="linkedin|social">LinkedIn</option>
+        </select></div>
+        <div class="field"><label for="knUtmSource">Source</label><input id="knUtmSource" value="threads" oninput="knBuildUtm()"></div>
+        <div class="field"><label for="knUtmMedium">Medium</label><input id="knUtmMedium" value="social" oninput="knBuildUtm()"></div>
+        <div class="field"><label for="knUtmCampaign">Campaign (required)</label><input id="knUtmCampaign" placeholder="e.g. social_selling" oninput="knBuildUtm()"></div>
+        <div class="field"><label for="knUtmContent">Content / placement (optional)</label><input id="knUtmContent" placeholder="e.g. batana_reply" oninput="knBuildUtm()"></div>
+        <div class="field"><label for="knUtmTerm">Keyword (optional)</label><input id="knUtmTerm" oninput="knBuildUtm()"></div>
+        <div class="field"><label for="knUtmOutput">Tracked link</label><textarea id="knUtmOutput" readonly rows="3"></textarea></div>
+        <button type="button" class="btn btn-purple btn-sm" id="knUtmCopy" disabled onclick="knCopyUtm()">Copy link</button>
+        <p id="knUtmStatus" aria-live="polite"></p>
+      </div>
+      <div class="card"><div class="card-head"><span class="card-title">Measurement guide</span></div><p>Use WooCommerce for completed order values, PixelYourSite for first and last recorded visits, GA4 for sessions and conversion rates, Search Console for search visibility, Klaviyo for email performance and Metricool for social engagement. Keep first-touch and last-touch totals separate. Live reporting is not connected in this section yet.</p><p>Do not sum attributed revenue across platforms. Use a consistent campaign name and distinguish specific content in utm_content.</p></div>
+    </div>
     <div id="pane-collaborators" style="display:none;">
  <div class="kncrm-heading"><div><p class="kncrm-eyebrow">KINDER NATURALS / CREATOR RELATIONSHIPS</p><h1>Collaborator programme</h1><p class="kncrm-muted">From application to ongoing collaboration.</p></div><button class="btn btn-outline" onclick="knRefresh()">Refresh applications</button></div>
  <nav class="kncrm-nav" aria-label="Collaborator sections">
@@ -812,7 +832,7 @@ async function applySession(session){
   if(memberError||!member)throw Error('This account has not been approved for the KN dashboard.');
   currentUser=member.role;activeAuthId=userData.user.id;
   if(currentUser!=='collab_coordinator')await loadAll();
-  else {document.querySelectorAll('.nav-item').forEach(el=>{if(el.id!=='nav-collaborators')el.style.display='none';});document.getElementById('syncStatus').textContent='Collaborator access';document.getElementById('knPasswordBtn').style.display='inline-flex';}
+  else {document.querySelectorAll('.nav-item').forEach(el=>{if(!['nav-collaborators','nav-marketing'].includes(el.id))el.style.display='none';});document.getElementById('syncStatus').textContent='Collaborator access';document.getElementById('knPasswordBtn').style.display='inline-flex';}
   document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';
   document.getElementById('pwInput').value='';
   document.getElementById('userBadge').textContent=currentUser==='owner'?'👑 Owner':currentUser==='collab_coordinator'?'Kamrun · Programme Coordinator':'🛠 VA';
@@ -867,8 +887,8 @@ async function saveFx(){await saveSetDB('fx',fxRates);toast('Exchange rates save
 
 // PANES
 function showPane(name){
-  if(currentUser==='collab_coordinator'&&name!=='collaborators')return;
-  ['dashboard','ingredients','packaging','products','pricing','production','collaborators','settings'].forEach(p=>{document.getElementById('pane-'+p).style.display=p===name?'block':'none';document.getElementById('nav-'+p).classList.toggle('active',p===name);});
+  if(currentUser==='collab_coordinator'&&!['collaborators','marketing'].includes(name))return;
+  ['dashboard','ingredients','packaging','products','pricing','production','collaborators','marketing','settings'].forEach(p=>{document.getElementById('pane-'+p).style.display=p===name?'block':'none';document.getElementById('nav-'+p).classList.toggle('active',p===name);});
   if(name==='collaborators'){knLoadTemplate();loadCollaborators(true);}
   if(name==='production'){
     if(typeof window.renderProduction==='function')window.renderProduction();
@@ -879,6 +899,22 @@ function showPane(name){
   if(name==='packaging')renderPkgTable();
   if(name==='pricing'){updatePricingSelectors();renderPricing();renderBundles();renderMixedBundles();}
 }
+
+function knUtmPresetChange(){const [source,medium]=document.getElementById('knUtmPreset').value.split('|');document.getElementById('knUtmSource').value=source;document.getElementById('knUtmMedium').value=medium;knBuildUtm();}
+function knBuildUtm(){
+ const get=id=>document.getElementById(id), out=get('knUtmOutput'), status=get('knUtmStatus'), copy=get('knUtmCopy');
+ out.value='';copy.disabled=true;
+ const clean=v=>v.trim().toLowerCase().replace(/\s+/g,'_');
+ try{
+  const url=new URL(get('knUtmUrl').value.trim());
+  if(url.protocol!=='https:'||!['kindernaturals.co.uk','www.kindernaturals.co.uk'].includes(url.hostname)||url.username||url.password)throw Error('Enter a valid HTTPS Kinder Naturals URL.');
+  const fields={utm_source:clean(get('knUtmSource').value),utm_medium:clean(get('knUtmMedium').value),utm_campaign:clean(get('knUtmCampaign').value),utm_content:clean(get('knUtmContent').value),utm_term:clean(get('knUtmTerm').value)};
+  if(!fields.utm_source||!fields.utm_medium||!fields.utm_campaign)throw Error('Source, medium and campaign are required.');
+  for(const [key,value] of Object.entries(fields)){if(value&&!/^[a-z0-9_.-]+$/.test(value))throw Error('Use letters, numbers, underscores, dots or hyphens in campaign fields.');if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);}
+  out.value=url.toString();copy.disabled=false;status.textContent='Link ready to copy.';
+ }catch(e){status.textContent=e.message;}
+}
+async function knCopyUtm(){const out=document.getElementById('knUtmOutput');if(!out.value)return;try{await navigator.clipboard.writeText(out.value);document.getElementById('knUtmStatus').textContent='Link copied.';}catch(e){out.focus();out.select();document.getElementById('knUtmStatus').textContent='Select and copy the link manually.';}}
 
 // INGREDIENT HELPERS
 function cheapestGBPPrice(ing,type){
