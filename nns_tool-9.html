@@ -365,7 +365,7 @@ header .brand-sub{font-family:'Outfit',sans-serif;font-size:10px;color:#e8ddf3;f
     <input type="password" id="pwInput" aria-label="Password" autocomplete="current-password" placeholder="Your Supabase password" onkeydown="if(event.key==='Enter')doLogin()" style="width:100%;margin-bottom:0.75rem;">
     <div class="login-err" id="loginErr"></div>
     <button class="btn btn-purple" id="loginBtn" style="width:100%;justify-content:center;" onclick="doLogin()">Sign in</button>
-    <div class="login-hint">Contact the account owner for access.</div>
+    <button type="button" class="btn btn-outline" id="knSetupBtn" style="width:100%;justify-content:center;margin-top:10px;" onclick="knRequestPassword()">Set up / reset dashboard password</button><div id="knSetupMessage" class="login-hint" role="status" aria-live="polite"></div><div class="login-hint">Use your approved Kinder Naturals dashboard email address. This does not change your mailbox password.</div>
   </div>
 </div>
 
@@ -966,7 +966,40 @@ async function doLogin(){
 }
 async function knSetPassword(){const el=document.getElementById('knPasswordInput'),out=document.getElementById('knPasswordResult');if(!currentUser)return;const password=el.value;if(password.length<12){out.textContent='Please use at least 12 characters.';return;}out.textContent='Saving…';try{const {error}=await sbClient.auth.updateUser({password});if(error)throw error;el.value='';out.textContent='Password updated. You can use it on your next sign-in.';}catch(e){out.textContent='Could not update password. Try again after signing in.';}}
 async function doLogout(){await sbClient.auth.signOut({scope:'local'});location.reload();}
+const KN_AUTH_RETURN='https://kindernaturals.github.io/kn-dashboard/nns_tool-9.html';
+async function knRequestPassword(){
+ const email=vv('emailInput').trim(),msg=document.getElementById('knSetupMessage'),btn=document.getElementById('knSetupBtn');
+ if(!email||!document.getElementById('emailInput').validity.valid){msg.textContent='Enter your approved dashboard email address first.';return;}
+ btn.disabled=true;msg.textContent='Requesting a secure setup email…';
+ try{const {error}=await sbClient.auth.resetPasswordForEmail(email,{redirectTo:KN_AUTH_RETURN});if(error)throw error;msg.textContent='If the address is registered, check your inbox for the password setup email. Use the newest link to return here.';}
+ catch(e){msg.textContent='Could not request the setup email. Please contact Linda or try again later.';}
+ finally{btn.disabled=false;}
+}
+async function knHandleAuthReturn(){
+ const hash=new URLSearchParams(location.hash.slice(1)),query=new URLSearchParams(location.search);
+ const type=hash.get('type')||query.get('type');
+ if(hash.has('error')||query.has('error')){history.replaceState(null,'',location.pathname);loginError('This account setup link is invalid or expired. Request a new one below.');return true;}
+ const access=hash.get('access_token'),refresh=hash.get('refresh_token');
+ if(access&&refresh&&['invite','recovery','magiclink'].includes(type)){
+  history.replaceState(null,'',location.pathname);
+  try{
+   const {data,error}=await sbClient.auth.setSession({access_token:access,refresh_token:refresh});
+   if(error||!data.session)throw Error('Invalid or expired setup link');
+   await applySession(data.session);
+   if(!currentUser){await sbClient.auth.signOut({scope:'local'});loginError('This account is not approved for the Kinder Naturals dashboard.');return true;}
+   if(type==='invite'||type==='recovery'){document.getElementById('knPasswordResult').textContent='Choose your dashboard password. Your email mailbox password is unchanged.';document.getElementById('knPasswordPanel').showModal();}
+  }catch(e){loginError('This account setup link is invalid or expired. Request a new one below.');}
+  return true;
+ }
+ if(query.has('code')){
+  const code=query.get('code');history.replaceState(null,'',location.pathname);
+  try{const {data,error}=await sbClient.auth.exchangeCodeForSession(code);if(error||!data.session)throw Error('Invalid code');await applySession(data.session);if(currentUser){document.getElementById('knPasswordResult').textContent='Choose your dashboard password.';document.getElementById('knPasswordPanel').showModal();}else{await sbClient.auth.signOut({scope:'local'});loginError('This account is not approved for the Kinder Naturals dashboard.');}}catch(e){loginError('This account setup link is invalid or expired. Request a new one below.');}
+  return true;
+ }
+ return false;
+}
 async function initializeAuth(){
+ if(await knHandleAuthReturn())return;
  sbClient.auth.onAuthStateChange((event,session)=>{
   // Schedule outside the auth callback to avoid locking the SDK during nested queries.
   if(event==='SIGNED_OUT'&&currentUser){location.reload();return;}
